@@ -6,7 +6,7 @@ import {
   getSceneAtmosphere,
   computeParallaxOffset,
   type AtmosphereScene,
-} from './atmosphereConfig';
+} from './atmosphereConfig.ts';
 
 const ALL_SCENES: AtmosphereScene[] = [
   'pin',

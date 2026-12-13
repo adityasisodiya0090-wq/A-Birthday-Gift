@@ -104,23 +104,35 @@ const TeddyComponent: React.FC<TeddyProps> = ({
       ? 'animate-teddy-blink'
       : '';
 
+  const handleKeyDown = useCallback(
+    (event: React.KeyboardEvent<HTMLDivElement>) => {
+      if (!interactive) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerGentleReaction();
+      }
+    },
+    [interactive, triggerGentleReaction]
+  );
+
+  const hasExplicitSizeClass = /\b(w-|h-)/.test(className);
+
   return (
     <motion.div
-      className={`relative inline-flex items-center justify-center select-none shrink-0 ${SIZE_CLASSES[size]} ${className}`}
+      className={`relative inline-flex items-center justify-center select-none shrink-0 ${
+        interactive ? 'cursor-pointer' : ''
+      } ${hasExplicitSizeClass ? '' : SIZE_CLASSES[size]} ${className}`}
       data-teddy-state={state}
       data-teddy-expression={effectiveExpression}
       data-teddy-party-hat={partyHat ? 'true' : 'false'}
-      role="img"
+      role={interactive ? 'button' : 'img'}
+      tabIndex={interactive ? 0 : undefined}
       aria-label={label}
-      onClick={triggerGentleReaction}
-      whileHover={
-        interactive && shouldAnimate
-          ? { scale: 1.03, y: -2, transition: { duration: 0.22, ease: 'easeOut' } }
-          : undefined
-      }
+      onClick={interactive ? triggerGentleReaction : undefined}
+      onKeyDown={handleKeyDown}
       whileTap={
         interactive && shouldAnimate
-          ? { scale: 0.96, y: 1, transition: { duration: 0.14 } }
+          ? { scale: 0.94, y: 1, transition: { duration: 0.14 } }
           : undefined
       }
       animate={

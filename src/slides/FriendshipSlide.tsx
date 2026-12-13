@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { BIRTHDAY_CONTENT } from '../data/birthdayContent';
 import { MOTION_LANGUAGE } from '../data/atmosphereConfig';
+import { resolveSiteImage } from '../data/siteImages';
 import { Teddy } from '../components/Teddy/Teddy';
 import {
   FlowerMotif,
@@ -11,9 +12,15 @@ import {
   SparkleStar,
 } from '../components/Decorations/Decorations';
 
+function readSavedFriendshipImage(): string | null {
+  return resolveSiteImage('friendship');
+}
+
 export const FriendshipSlide: React.FC = () => {
   const prefersReducedMotion = useReducedMotion();
   const content = BIRTHDAY_CONTENT.slides.friendship;
+  const [savedImageSrc] = useState<string | null>(() => readSavedFriendshipImage());
+  const [hasImageLoadError, setHasImageLoadError] = useState(false);
 
   const reveal = (delay: number) => ({
     initial: prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 10 },
@@ -36,12 +43,12 @@ export const FriendshipSlide: React.FC = () => {
           {content.kicker}
         </motion.p>
 
-        <motion.h1
+        <motion.h2
           {...reveal(0.06)}
           className="mt-3 text-3xl sm:text-5xl font-semibold text-[#4A3340] leading-[1.15]"
         >
           {content.heading}
-        </motion.h1>
+        </motion.h2>
 
         <motion.p
           {...reveal(0.14)}
@@ -79,7 +86,7 @@ export const FriendshipSlide: React.FC = () => {
         </motion.p>
       </div>
 
-      {/* Right: Cozy scrapbook vignette with plush Teddy holding a pink heart */}
+      {/* Right: Cozy scrapbook vignette with saved friendship photo or plush Teddy */}
       <motion.div
         initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -90,7 +97,7 @@ export const FriendshipSlide: React.FC = () => {
         }}
         className="lg:col-span-5 flex items-center justify-center"
       >
-        <div className="card-dreamy-hover relative w-full max-w-[320px] rounded-[2rem] bg-gradient-to-br from-[#FFF9F2] via-[#FFE5EC]/60 to-[#FFDCCB]/55 border border-[#BD7892]/20 p-6 sm:p-8 flex flex-col items-center text-center">
+        <div className="card-dreamy-hover relative w-full max-w-[320px] rounded-[2rem] bg-gradient-to-br from-[#FFF9F2] via-[#FFE5EC]/60 to-[#FFDCCB]/55 border border-[#BD7892]/20 p-5 sm:p-8 flex flex-col items-center text-center">
           <div className="absolute -top-3.5 right-8" aria-hidden="true">
             <RibbonBow className="w-11 h-7" />
           </div>
@@ -104,11 +111,24 @@ export const FriendshipSlide: React.FC = () => {
             <FlowerMotif className="w-8 h-8" />
           </div>
 
-          <Teddy
-            state="love"
-            size="lg"
-            label="Plush teddy bear holding a small pink heart for our friendship"
-          />
+          {savedImageSrc && !hasImageLoadError ? (
+            <div className="relative z-10 w-44 h-44 sm:w-56 sm:h-56 rounded-[1.5rem] p-2 bg-gradient-to-br from-[#FFFDFB] via-[#FFF8F2] to-[#FFE5EC]/70 border border-[#BD7892]/30 shadow-[0_14px_28px_-16px_rgba(101,75,88,0.28)] overflow-hidden">
+              <img
+                src={savedImageSrc}
+                alt="Friendship keepsake photo"
+                onError={() => setHasImageLoadError(true)}
+                className="w-full h-full object-cover object-[50%_22%] rounded-[1.05rem] block select-none"
+                data-testid="friendship-custom-image"
+              />
+            </div>
+          ) : (
+            <Teddy
+              state="love"
+              size="lg"
+              className="w-36 h-36 sm:w-52 sm:h-52"
+              label="Plush teddy bear holding a small pink heart for our friendship"
+            />
+          )}
 
           <div className="mt-4 pt-3 border-t border-[#BD7892]/20 w-full flex items-center justify-center gap-2 text-sm text-[#7E6170]">
             <HeartMotif className="w-4 h-4 text-[#BD7892] shrink-0" />

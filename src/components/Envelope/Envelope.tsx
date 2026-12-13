@@ -40,11 +40,12 @@ export const Envelope: React.FC<EnvelopeProps> = ({
   openLabel = 'Open your letter',
   closeLabel = 'Replay envelope',
   closedPrompt = 'A little letter for you...',
-  closedHint = 'Click the envelope or heart seal to open',
+  closedHint = 'Tap the envelope or heart seal to open',
   letter,
   compact = false,
 }) => {
   const prefersReducedMotion = useReducedMotion();
+  const uid = React.useId().replace(/:/g, '');
   const [stage, setStage] = useState<EnvelopeStage>(isOpen ? 'open' : 'closed');
   const timersRef = useRef<number[]>([]);
 
@@ -57,9 +58,13 @@ export const Envelope: React.FC<EnvelopeProps> = ({
     return () => clearTimers();
   }, [clearTimers]);
 
-  // Keep internal stage synchronized if parent resets `isOpen` externally (e.g. Replay from Slide 8)
+  // Keep internal stage synchronized if parent resets `isOpen` externally (e.g. Replay from Finale)
+  const prevIsOpenRef = useRef(isOpen);
   useEffect(() => {
-    if (!isOpen && stage === 'open') {
+    const wasOpen = prevIsOpenRef.current;
+    prevIsOpenRef.current = isOpen;
+
+    if (!isOpen && wasOpen) {
       clearTimers();
       setStage('closed');
     } else if (isOpen && stage === 'closed') {
@@ -125,7 +130,10 @@ export const Envelope: React.FC<EnvelopeProps> = ({
   if (compact) {
     return (
       <div className="relative flex flex-col items-center justify-center">
-        <div className="relative w-44 h-28 sm:w-52 sm:h-32">
+        <div
+          className="relative w-44 h-28 sm:w-52 sm:h-32"
+          style={{ perspective: '600px' }}
+        >
           <motion.div
             className="absolute inset-x-4 bottom-4 h-24 rounded-xl bg-[#FFFDF8] border border-[#BD7892]/30 shadow-md flex flex-col items-center justify-center px-3 text-center z-10"
             initial={false}
@@ -215,14 +223,13 @@ export const Envelope: React.FC<EnvelopeProps> = ({
     >
       <AnimatePresence mode="wait">
         {stage === 'open' && letter ? (
-          <div key="letter-unfolded" className="w-full">
-            <LetterCard
-              letter={letter}
-              onReplay={handleReplayEnvelope}
-              replayLabel={closeLabel}
-              interactive={interactive}
-            />
-          </div>
+          <LetterCard
+            key="letter-unfolded"
+            letter={letter}
+            onReplay={handleReplayEnvelope}
+            replayLabel={closeLabel}
+            interactive={interactive}
+          />
         ) : (
           <motion.div
             key="envelope-interactive-stage"
@@ -233,25 +240,25 @@ export const Envelope: React.FC<EnvelopeProps> = ({
             className="w-full max-w-md flex flex-col items-center"
           >
             {/* Small friendly prompt above the floating envelope */}
-            <p className="font-hand text-2xl sm:text-[1.8rem] text-[#96506C] mb-4 text-center">
+            <p className="font-hand text-2xl sm:text-[1.8rem] text-[#96506C] mb-3 sm:mb-4 text-center">
               {closedPrompt}
             </p>
 
             {/* Centered pastel envelope with floral & sparkle accents */}
             <div
-              className={`relative w-full max-w-[368px] pt-8 ${
+              className={`relative w-full max-w-[368px] pt-8 px-1 sm:px-0 ${
                 stage === 'closed' && !prefersReducedMotion ? 'animate-float-slow' : ''
               }`}
             >
               {/* Small decorative flowers & sparkles around envelope */}
               <div
-                className="pointer-events-none absolute top-3 -left-3 sm:-left-5 z-30 opacity-85"
+                className="pointer-events-none absolute top-3 left-0 sm:-left-5 z-30 opacity-85"
                 aria-hidden="true"
               >
-                <FlowerMotif className="w-8 h-8 sm:w-9 sm:h-9" />
+                <FlowerMotif className="w-7 h-7 sm:w-9 sm:h-9" />
               </div>
               <div
-                className="pointer-events-none absolute bottom-3 -right-3 sm:-right-4 z-30 opacity-85"
+                className="pointer-events-none absolute bottom-3 right-0 sm:-right-4 z-30 opacity-85"
                 aria-hidden="true"
               >
                 <FlowerMotif className="w-7 h-7" />
@@ -305,10 +312,10 @@ export const Envelope: React.FC<EnvelopeProps> = ({
                 aria-expanded="false"
                 aria-label="Open the birthday envelope"
                 style={{ perspective: '950px' }}
-                className="group relative w-full aspect-[16/11] rounded-3xl focus-visible:outline-[#96506C] disabled:cursor-default text-left block"
+                className="group relative w-full aspect-[16/11] rounded-3xl focus-visible:outline-[#96506C] disabled:cursor-default text-left block transition-transform duration-150 active:scale-[0.985]"
               >
                 {/* Back interior pocket of envelope */}
-                <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#FCE6EE] to-[#FFF8F2] border border-[#BD7892]/32 shadow-[0_24px_48px_-22px_rgba(101,75,88,0.28)] transition-shadow duration-200 group-hover:shadow-[0_30px_54px_-20px_rgba(150,80,108,0.34)]" />
+                <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#FCE6EE] to-[#FFF8F2] border border-[#BD7892]/32 shadow-[0_24px_48px_-22px_rgba(101,75,88,0.28)] transition-shadow duration-200 sm:group-hover:shadow-[0_30px_54px_-20px_rgba(150,80,108,0.34)]" />
 
                 {/* Emerging folded cream letter inside the envelope */}
                 <motion.div
@@ -348,22 +355,22 @@ export const Envelope: React.FC<EnvelopeProps> = ({
                     aria-hidden="true"
                   >
                     <defs>
-                      <linearGradient id="env-side-l" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <linearGradient id={`env-side-l-${uid}`} x1="0%" y1="0%" x2="100%" y2="100%">
                         <stop offset="0%" stopColor="#FFEBF2" />
                         <stop offset="100%" stopColor="#FFF7F2" />
                       </linearGradient>
-                      <linearGradient id="env-bottom" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <linearGradient id={`env-bottom-${uid}`} x1="50%" y1="0%" x2="50%" y2="100%">
                         <stop offset="0%" stopColor="#FFF9F4" />
                         <stop offset="100%" stopColor="#FCE7EF" />
                       </linearGradient>
                     </defs>
                     {/* Left & right side flaps */}
-                    <path d="M0 2 L164 128 L0 253 Z" fill="url(#env-side-l)" />
-                    <path d="M368 2 L204 128 L368 253 Z" fill="url(#env-side-l)" />
+                    <path d="M0 2 L164 128 L0 253 Z" fill={`url(#env-side-l-${uid})`} />
+                    <path d="M368 2 L204 128 L368 253 Z" fill={`url(#env-side-l-${uid})`} />
                     {/* Bottom pocket triangle */}
                     <path
                       d="M0 253 L184 116 L368 253 Z"
-                      fill="url(#env-bottom)"
+                      fill={`url(#env-bottom-${uid})`}
                       stroke="#E3B5C6"
                       strokeWidth="1.4"
                     />
@@ -409,14 +416,14 @@ export const Envelope: React.FC<EnvelopeProps> = ({
                     className="w-full h-auto block drop-shadow-[0_6px_12px_rgba(101,75,88,0.12)]"
                   >
                     <defs>
-                      <linearGradient id="env-flap-grad" x1="50%" y1="0%" x2="50%" y2="100%">
+                      <linearGradient id={`env-flap-grad-${uid}`} x1="50%" y1="0%" x2="50%" y2="100%">
                         <stop offset="0%" stopColor="#F9D2E0" />
                         <stop offset="100%" stopColor="#FDE7EF" />
                       </linearGradient>
                     </defs>
                     <path
                       d="M4 2 Q184 146 364 2 Z"
-                      fill="url(#env-flap-grad)"
+                      fill={`url(#env-flap-grad-${uid})`}
                       stroke="#D191A9"
                       strokeWidth="1.5"
                     />
@@ -446,7 +453,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({
                     duration: sealReacting ? 0.22 : 0.26,
                     ease: MOTION_LANGUAGE.EASE_DREAMY,
                   }}
-                  className="absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 z-40 w-14 h-14 rounded-full bg-[#96506C] text-[#FFF9F2] border-2 border-[#F8C8D8]/60 shadow-[0_8px_18px_-6px_rgba(150,80,108,0.55)] flex items-center justify-center transition-all duration-200 group-hover:scale-108 group-hover:shadow-[0_0_0_7px_rgba(248,200,216,0.48)]"
+                  className="absolute left-1/2 top-[51%] -translate-x-1/2 -translate-y-1/2 z-40 w-14 h-14 rounded-full bg-[#96506C] text-[#FFF9F2] border-2 border-[#F8C8D8]/60 shadow-[0_8px_18px_-6px_rgba(150,80,108,0.55)] flex items-center justify-center transition-all duration-200 sm:group-hover:scale-108 sm:group-hover:shadow-[0_0_0_7px_rgba(248,200,216,0.48)]"
                 >
                   <HeartMotif className="w-6 h-6" />
                 </motion.span>
@@ -463,7 +470,7 @@ export const Envelope: React.FC<EnvelopeProps> = ({
                 onClick={handleOpenSequence}
                 disabled={busy}
                 aria-expanded="false"
-                className="btn-dreamy-primary mt-3 min-h-[44px] px-6 py-2.5 rounded-2xl bg-[#96506C] hover:bg-[#82415B] text-[#FFF9F2] text-sm font-semibold shadow-sm whitespace-nowrap shrink-0 disabled:opacity-60"
+                className="btn-dreamy-primary mt-3 min-h-[48px] px-6 py-2.5 rounded-2xl bg-[#96506C] text-[#FFF9F2] text-sm font-semibold shadow-sm whitespace-nowrap shrink-0 disabled:opacity-60"
               >
                 {busy ? 'Opening...' : openLabel}
               </button>

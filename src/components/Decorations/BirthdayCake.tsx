@@ -12,7 +12,11 @@ export const BirthdayCake: React.FC<{ className?: string; candlesOut?: boolean }
     <div
       className={`relative inline-flex items-center justify-center select-none ${className}`}
       role="img"
-      aria-label="Two-tier pastel birthday cake with three lit candles and a dusty rose bow"
+      aria-label={
+        candlesOut
+          ? 'Two-tier pastel birthday cake with blown-out candles and a dusty rose bow'
+          : 'Two-tier pastel birthday cake with three lit candles and a dusty rose bow'
+      }
     >
       <svg
         viewBox="0 0 240 230"
@@ -139,18 +143,30 @@ export const BirthdayCake: React.FC<{ className?: string; candlesOut?: boolean }
                 strokeWidth="1.4"
                 strokeLinecap="round"
               />
-              {/* Warm glow + Flame */}
-              {!candlesOut && <g className={flameClass}>
-                <circle cx={candle.x} cy={topY - 12} r="10" fill="#FFE0B2" opacity="0.45" />
+              {/* Warm glow + Flame or gentle wish wisp */}
+              {!candlesOut ? (
+                <g className={flameClass}>
+                  <circle cx={candle.x} cy={topY - 12} r="10" fill="#FFE0B2" opacity="0.45" />
+                  <path
+                    d={`M${candle.x} ${topY - 21} C${candle.x + 6} ${topY - 13}, ${candle.x + 5} ${topY - 5}, ${candle.x} ${topY - 5} C${candle.x - 5} ${topY - 5}, ${candle.x - 6} ${topY - 13}, ${candle.x} ${topY - 21} Z`}
+                    fill="#FFB973"
+                  />
+                  <path
+                    d={`M${candle.x} ${topY - 16} C${candle.x + 3} ${topY - 11}, ${candle.x + 2.5} ${topY - 7}, ${candle.x} ${topY - 7} C${candle.x - 2.5} ${topY - 7}, ${candle.x - 3} ${topY - 11}, ${candle.x} ${topY - 16} Z`}
+                    fill="#FFF5CC"
+                  />
+                </g>
+              ) : (
                 <path
-                  d={`M${candle.x} ${topY - 21} C${candle.x + 6} ${topY - 13}, ${candle.x + 5} ${topY - 5}, ${candle.x} ${topY - 5} C${candle.x - 5} ${topY - 5}, ${candle.x - 6} ${topY - 13}, ${candle.x} ${topY - 21} Z`}
-                  fill="#FFB973"
+                  d={`M${candle.x} ${topY - 6} Q${candle.x + 3} ${topY - 13}, ${candle.x - 1} ${topY - 19}`}
+                  stroke="#C9A8B6"
+                  strokeWidth="1.4"
+                  strokeLinecap="round"
+                  fill="none"
+                  opacity="0.65"
+                  className={prefersReducedMotion ? '' : 'animate-float-slow'}
                 />
-                <path
-                  d={`M${candle.x} ${topY - 16} C${candle.x + 3} ${topY - 11}, ${candle.x + 2.5} ${topY - 7}, ${candle.x} ${topY - 7} C${candle.x - 2.5} ${topY - 7}, ${candle.x - 3} ${topY - 11}, ${candle.x} ${topY - 16} Z`}
-                  fill="#FFF5CC"
-                />
-              </g>}
+              )}
             </g>
           );
         })}

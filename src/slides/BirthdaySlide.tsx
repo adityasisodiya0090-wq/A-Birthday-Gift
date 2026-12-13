@@ -25,30 +25,49 @@ export const BirthdaySlide: React.FC = () => {
     <div className="relative py-2 sm:py-4">
       <ConfettiLayer density="subtle" />
 
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-center">
         {/* Left: Cake + Cheerful Mini Teddy Stage */}
         <motion.div
           initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: MOTION_LANGUAGE.EASE_DREAMY }}
-          className="lg:col-span-5 flex flex-col items-center justify-center order-2 lg:order-1"
+          className="lg:col-span-5 flex flex-col items-center justify-center order-2 lg:order-1 w-full"
         >
-          <div className="relative flex items-end justify-center px-4 pt-4 pb-2 rounded-3xl bg-gradient-to-b from-[#FFE5EC]/60 via-[#FFF9F2]/80 to-[#FFDCCB]/45 border border-[#BD7892]/18">
-            <BirthdayCake className="w-48 h-48 sm:w-56 sm:h-56" candlesOut={candlesOut} />
-            <div className="-ml-10 -mb-2 shrink-0">
+          <div className="relative flex items-end justify-center max-w-full px-3 sm:px-4 pt-3 sm:pt-4 pb-2 rounded-3xl bg-gradient-to-b from-[#FFE5EC]/60 via-[#FFF9F2]/80 to-[#FFDCCB]/45 border border-[#BD7892]/18">
+            <button
+              type="button"
+              onClick={() => setCandlesOut((value) => !value)}
+              aria-pressed={candlesOut}
+              aria-label={candlesOut ? 'Relight the birthday candles' : 'Blow out the birthday candles'}
+              className="rounded-2xl focus-visible:outline-[#96506C] transition-transform duration-150 active:scale-[0.97]"
+            >
+              <BirthdayCake className="w-36 h-36 sm:w-56 sm:h-56" candlesOut={candlesOut} />
+            </button>
+            <div className="-ml-7 sm:-ml-10 -mb-2 shrink-0">
               <Teddy
                 state="celebration"
                 size="sm"
+                className="w-24 h-24 sm:w-28 sm:h-28"
                 label="Cheerful plush teddy bear celebrating beside Sonakshi's birthday cake"
               />
             </div>
           </div>
-          <motion.button type="button" whileTap={prefersReducedMotion ? undefined : { scale: 0.94 }} onClick={() => setCandlesOut((value) => !value)} className="mt-3 rounded-full border border-[#BD7892]/35 bg-white/80 px-4 py-2 text-sm font-bold text-[#96506C] shadow-sm hover:bg-[#FFE5EC]">{candlesOut ? '✨ Light the candles again' : '💨 Make a wish & blow!'}</motion.button>
-          <p className="mt-2 font-hand text-xl text-[#96506C]" role="status">{candlesOut ? 'Your wish is on its way! 💗' : 'Tap the button when you are ready!'} </p>
-          <p className="mt-3 font-hand text-2xl text-[#96506C] flex items-center gap-1.5">
-            <SparkleStar className="w-4 h-4 text-[#BD7892]" />
+          <motion.button
+            type="button"
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.95 }}
+            onClick={() => setCandlesOut((value) => !value)}
+            aria-pressed={candlesOut}
+            className="btn-dreamy-soft mt-3.5 min-h-[48px] rounded-full border border-[#BD7892]/35 bg-white/85 px-6 py-2.5 text-sm font-bold text-[#96506C] shadow-sm"
+          >
+            {candlesOut ? '✨ Light the candles again' : '💨 Make a wish & blow!'}
+          </motion.button>
+          <p className="mt-2 font-hand text-xl text-[#96506C] text-center" role="status" aria-live="polite">
+            {candlesOut ? 'Your wish is on its way! 💗' : 'Tap the cake or button when you are ready!'}
+          </p>
+          <p className="mt-2.5 font-hand text-[1.4rem] sm:text-2xl text-[#96506C] flex items-center justify-center gap-1.5 text-center">
+            <SparkleStar className="w-4 h-4 text-[#BD7892] shrink-0" />
             <span>{content.signature}</span>
-            <SparkleStar className="w-4 h-4 text-[#BD7892]" />
+            <SparkleStar className="w-4 h-4 text-[#BD7892] shrink-0" />
           </p>
         </motion.div>
 
@@ -63,38 +82,24 @@ export const BirthdaySlide: React.FC = () => {
 
           <motion.h1
             {...reveal(0.08)}
-            className="mt-3 text-3xl sm:text-5xl font-semibold text-[#4A3340] leading-[1.15]"
+            className="mt-2.5 sm:mt-3 text-[1.9rem] sm:text-5xl font-semibold text-[#4A3340] leading-[1.14]"
           >
             {content.heading}
           </motion.h1>
 
           <motion.p
             {...reveal(0.16)}
-            className="mt-5 text-lg sm:text-[19px] font-medium leading-relaxed text-[#573D4A] max-w-xl"
+            className="mt-4 sm:mt-5 text-base sm:text-[19px] font-medium leading-relaxed text-[#573D4A] max-w-xl"
           >
             {content.lead}
           </motion.p>
 
           <motion.p
             {...reveal(0.24)}
-            className="mt-4 text-base leading-relaxed text-[#654B58] max-w-xl"
+            className="mt-3.5 sm:mt-4 text-[15px] sm:text-base leading-relaxed text-[#654B58] max-w-xl"
           >
             {content.body}
           </motion.p>
-
-          {/* Subtle clean divider & unboxed wish keywords */}
-          <motion.div
-            {...reveal(0.32)}
-            className="mt-6 pt-5 border-t border-[#BD7892]/20 w-full max-w-lg flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-sm font-semibold text-[#96506C]"
-          >
-            <span></span>
-            <span aria-hidden="true"></span>
-            <span></span>
-            <span aria-hidden="true"></span>
-            <span></span>
-            <span aria-hidden="true"></span>
-            <span></span>
-          </motion.div>
         </div>
       </div>
     </div>

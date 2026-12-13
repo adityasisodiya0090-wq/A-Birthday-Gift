@@ -16,9 +16,9 @@ export type FinalePhotoConfig = PersonalPhotoConfig;
 export const BIRTHDAY_CONTENT = {
   pinScreen: {
     greeting: 'Heyy, Sonakshi! ♡',
-    subtitle: 'I ha something special for you...',
+    subtitle: 'I have something special for you...',
     prompt: 'Your birthday surprise awaits.',
-    hint: 'Enter the 6-digit secret code to open your gift',
+    hint: 'Enter the 4-digit secret code to open your gift',
     wrongPinMessage: "Not quite that one — give it another try, birthday girl!",
     unlockingMessages: {
       react: 'Yay, you got it!',
@@ -78,7 +78,7 @@ export const BIRTHDAY_CONTENT = {
       kicker: 'Chapter Five · A Letter For You',
       heading: 'A little note from me',
       closedPrompt: 'A little letter for you...',
-      closedSubtleHint: 'Click the envelope or heart seal to open',
+      closedSubtleHint: 'Tap the envelope or heart seal to open',
       openButtonLabel: 'Open your letter',
       closeButtonLabel: 'Replay envelope',
       letter: {

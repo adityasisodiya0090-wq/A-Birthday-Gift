@@ -130,14 +130,14 @@ export const FinaleSlide: React.FC<FinaleSlideProps> = ({
               delay: prefersReducedMotion ? 0 : 0.4,
               ease: MOTION_LANGUAGE.EASE_DREAMY,
             }}
-            className="mt-1.5 text-[1.85rem] sm:text-[2.45rem] lg:text-[2.6rem] font-bold tracking-[0.015em] text-[#4A3340] leading-[1.12]"
+            className="mt-1.5 text-[1.65rem] sm:text-[2.45rem] lg:text-[2.6rem] font-bold tracking-[0.015em] text-[#4A3340] leading-[1.12]"
           >
             {content.heading}
           </motion.h1>
 
           <motion.p
             {...reveal(0.5)}
-            className="mt-1.5 font-hand text-[1.6rem] sm:text-[1.95rem] text-[#96506C] leading-snug"
+            className="mt-1.5 font-hand text-[1.5rem] sm:text-[1.95rem] text-[#96506C] leading-snug"
           >
             {content.supportingLine}
           </motion.p>
@@ -174,7 +174,7 @@ export const FinaleSlide: React.FC<FinaleSlideProps> = ({
                 delay: prefersReducedMotion || isWishCoolingDown ? 0 : 0.3,
                 ease: MOTION_LANGUAGE.EASE_DREAMY,
               }}
-              className="shrink-0 pt-5 sm:pt-3 pr-1"
+              className="shrink-0 pt-3 sm:pt-3 pr-1"
             >
               <Teddy
                 state="balloons"
@@ -190,16 +190,16 @@ export const FinaleSlide: React.FC<FinaleSlideProps> = ({
           {/* Interactive Birthday Wish + Replay Controls */}
           <motion.div
             {...reveal(0.74)}
-            className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-3 w-full"
+            className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 w-full"
           >
-            <div className="relative inline-flex">
+            <div className="relative flex sm:inline-flex w-full sm:w-auto">
               <WishBurstEffect burstId={wishBurstId} />
               <button
                 type="button"
                 onClick={handleMakeWish}
                 disabled={isWishCoolingDown}
                 data-testid="make-wish-button"
-                className={`btn-dreamy-primary inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-2.5 rounded-2xl bg-[#96506C] hover:bg-[#82415B] text-[#FFF9F2] text-sm sm:text-[15px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-85 ${
+                className={`btn-dreamy-primary inline-flex items-center justify-center gap-1.5 w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-2xl bg-[#96506C] text-[#FFF9F2] text-sm sm:text-[15px] font-semibold whitespace-nowrap shrink-0 disabled:opacity-85 ${
                   isWishCoolingDown
                     ? 'shadow-[0_0_0_5px_rgba(248,200,216,0.52),0_10px_24px_-10px_rgba(150,80,108,0.55)]'
                     : 'shadow-[0_10px_24px_-10px_rgba(150,80,108,0.55)]'
@@ -213,7 +213,7 @@ export const FinaleSlide: React.FC<FinaleSlideProps> = ({
               type="button"
               onClick={handleReplayClick}
               data-testid="replay-button"
-              className="btn-dreamy-soft inline-flex items-center justify-center gap-1.5 min-h-[46px] px-5 py-2.5 rounded-2xl border border-[#BD7892]/38 bg-[#FFFDF9] hover:bg-[#FFE5EC] text-[#654B58] text-sm sm:text-[15px] font-semibold whitespace-nowrap shrink-0"
+              className="btn-dreamy-soft inline-flex items-center justify-center gap-1.5 w-full sm:w-auto min-h-[48px] px-5 py-2.5 rounded-2xl border border-[#BD7892]/38 bg-[#FFFDF9] text-[#654B58] text-sm sm:text-[15px] font-semibold whitespace-nowrap shrink-0"
             >
               <span>{content.replayLabel}</span>
             </button>

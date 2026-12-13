@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { MOTION_LANGUAGE } from '../../data/atmosphereConfig';
 import { WISH_BURST_PARTICLES } from './finaleWishLogic';
 import {
@@ -105,10 +105,10 @@ export const FinaleCelebrationLayer: React.FC = React.memo(() => {
         }}
         className="absolute inset-0"
       >
-        {FINALE_CONFETTI.map((piece) => (
+        {FINALE_CONFETTI.map((piece, idx) => (
           <div
             key={piece.id}
-            className={`absolute ${prefersReducedMotion ? 'opacity-45' : 'animate-confetti'}`}
+            className={`absolute ${idx % 2 === 1 ? 'hidden sm:block' : ''} ${prefersReducedMotion ? 'opacity-45' : 'animate-confetti'}`}
             style={{
               left: piece.left,
               top: piece.top,
@@ -191,50 +191,48 @@ export const WishBurstEffect: React.FC<WishBurstEffectProps> = React.memo(
     }
 
     return (
-      <AnimatePresence>
-        <div
-          key={burstId}
-          aria-hidden="true"
-          data-testid="wish-burst-effect"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
-        >
-          {WISH_BURST_PARTICLES.map((particle) => (
-            <motion.span
-              key={particle.id}
-              initial={{ opacity: 0, x: 0, y: 0, scale: 0.4, rotate: 0 }}
-              animate={{
-                opacity: [0, 1, 1, 0],
-                x: particle.dx,
-                y: particle.dy,
-                scale: [0.5, 1.15, 0.9],
-                rotate: particle.rotate,
-              }}
-              transition={{
-                duration: 0.95,
-                delay: particle.delay,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="absolute left-0 top-0"
-              style={{ color: particle.color }}
-            >
-              {particle.kind === 'sparkle' ? (
-                <SparkleStar className="w-4 h-4 drop-shadow-[0_0_5px_rgba(248,200,216,0.9)]" />
-              ) : particle.kind === 'heart' ? (
-                <HeartMotif className="w-3.5 h-3.5" />
-              ) : (
-                <span
-                  className="block rounded-full"
-                  style={{
-                    width: `${particle.size}px`,
-                    height: `${particle.size}px`,
-                    backgroundColor: particle.color,
-                  }}
-                />
-              )}
-            </motion.span>
-          ))}
-        </div>
-      </AnimatePresence>
+      <div
+        key={burstId}
+        aria-hidden="true"
+        data-testid="wish-burst-effect"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-30"
+      >
+        {WISH_BURST_PARTICLES.map((particle) => (
+          <motion.span
+            key={particle.id}
+            initial={{ opacity: 0, x: 0, y: 0, scale: 0.4, rotate: 0 }}
+            animate={{
+              opacity: [0, 1, 1, 0],
+              x: particle.dx,
+              y: particle.dy,
+              scale: [0.5, 1.15, 0.9],
+              rotate: particle.rotate,
+            }}
+            transition={{
+              duration: 0.95,
+              delay: particle.delay,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+            className="absolute left-0 top-0"
+            style={{ color: particle.color }}
+          >
+            {particle.kind === 'sparkle' ? (
+              <SparkleStar className="w-4 h-4 sm:drop-shadow-[0_0_5px_rgba(248,200,216,0.9)]" />
+            ) : particle.kind === 'heart' ? (
+              <HeartMotif className="w-3.5 h-3.5" />
+            ) : (
+              <span
+                className="block rounded-full"
+                style={{
+                  width: `${particle.size}px`,
+                  height: `${particle.size}px`,
+                  backgroundColor: particle.color,
+                }}
+              />
+            )}
+          </motion.span>
+        ))}
+      </div>
     );
   }
 );

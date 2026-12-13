@@ -32,9 +32,20 @@ const STICKERS = [
 function InteractiveStickerTray() {
   const [activeSticker, setActiveSticker] = useState<number | null>(null);
   const prefersReducedMotion = useReducedMotion();
+  const isDraggingRef = useRef(false);
+  const [supportsFineHover] = useState<boolean>(() =>
+    typeof window !== 'undefined' &&
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches
+  );
+
   return (
-    <div className="sticker-playground" aria-label="Little birthday surprises">
-      <span className="sticker-hint">Psst… tap a sticker!</span>
+    <div
+      className="sticker-playground"
+      aria-label="Little birthday surprises"
+      data-no-swipe="true"
+    >
+      <span className="sticker-hint">Psst… tap or wiggle a sticker!</span>
       <div className="sticker-row">
         {STICKERS.map((sticker, index) => (
           <motion.button
@@ -42,22 +53,58 @@ function InteractiveStickerTray() {
             type="button"
             aria-label={`Birthday sticker ${sticker.emoji}: ${sticker.message}`}
             aria-pressed={activeSticker === index}
-            onClick={() => setActiveSticker(activeSticker === index ? null : index)}
-            whileHover={prefersReducedMotion ? undefined : { y: -5, rotate: index % 2 ? 9 : -9, scale: 1.12 }}
-            whileTap={prefersReducedMotion ? undefined : { scale: 0.86, rotate: 0 }}
-            animate={activeSticker === index && !prefersReducedMotion ? { y: [0, -9, 0], rotate: [0, -12, 12, 0], scale: [1, 1.2, 1] } : { y: 0 }}
-            transition={{ duration: 0.42, type: 'spring', stiffness: 300, damping: 13 }}
+            drag={!prefersReducedMotion}
+            dragSnapToOrigin
+            dragElastic={0.35}
+            dragConstraints={{ top: -18, bottom: 18, left: -24, right: 24 }}
+            onDragStart={() => {
+              isDraggingRef.current = true;
+            }}
+            onDragEnd={() => {
+              setActiveSticker(index);
+              window.setTimeout(() => {
+                isDraggingRef.current = false;
+              }, 80);
+            }}
+            onClick={() => {
+              if (isDraggingRef.current) return;
+              setActiveSticker(activeSticker === index ? null : index);
+            }}
+            whileHover={
+              prefersReducedMotion || !supportsFineHover
+                ? undefined
+                : { y: -5, rotate: index % 2 ? 9 : -9, scale: 1.12 }
+            }
+            whileTap={prefersReducedMotion ? undefined : { scale: 0.88, rotate: 0 }}
+            whileDrag={prefersReducedMotion ? undefined : { scale: 1.16, zIndex: 30 }}
+            animate={
+              activeSticker === index && !prefersReducedMotion
+                ? { y: [0, -8, 0], rotate: [0, -10, 10, 0], scale: [1, 1.16, 1] }
+                : { y: 0 }
+            }
+            transition={{ duration: 0.42, type: 'spring', stiffness: 300, damping: 14 }}
             className={`sticker-button ${activeSticker === index ? 'sticker-button-active' : ''}`}
-          >{sticker.emoji}</motion.button>
+          >
+            {sticker.emoji}
+          </motion.button>
         ))}
       </div>
-      <AnimatePresence mode="wait">
-        {activeSticker !== null && (
-          <motion.div key={activeSticker} initial={{ opacity: 0, y: 7, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: -5 }} className="sticker-message" role="status">
-            {STICKERS[activeSticker].message} <span aria-hidden="true">💞</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <div className="sticker-message-slot" role="status" aria-live="polite">
+        <AnimatePresence mode="wait">
+          {activeSticker !== null && (
+            <motion.div
+              key={activeSticker}
+              initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -4 }}
+              transition={{ duration: 0.2 }}
+              className="sticker-message"
+            >
+              {STICKERS[activeSticker].message} <span aria-hidden="true">💞</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }
@@ -102,6 +149,7 @@ export default function App() {
   const [slideDirection, setSlideDirection] = useState<number>(1);
   const [isLetterOpen, setIsLetterOpen] = useState<boolean>(false);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
+  const chapterCardRef = useRef<HTMLElement | null>(null);
 
   const goToSlide = useCallback((targetIndex: number) => {
     const clamped = clampSlideIndex(targetIndex, APP_CONFIG.TOTAL_SLIDES);
@@ -130,10 +178,30 @@ export default function App() {
 
   const handleToggleLetter = useCallback(() => setIsLetterOpen((prev) => !prev), []);
 
+  // Reset scroll position to top whenever switching chapters (both card and mobile window)
+  useEffect(() => {
+    if (chapterCardRef.current) {
+      chapterCardRef.current.scrollTop = 0;
+    }
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }, [currentSlide]);
+
   useEffect(() => {
     if (!isUnlocked) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
       if (event.key === 'ArrowRight') { event.preventDefault(); handleNext(); }
       else if (event.key === 'ArrowLeft') { event.preventDefault(); handlePrev(); }
     };
@@ -142,6 +210,15 @@ export default function App() {
   }, [handleNext, handlePrev, isUnlocked]);
 
   const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length > 1) {
+      touchStartRef.current = null;
+      return;
+    }
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('button, a, input, textarea, [role="button"], [data-no-swipe="true"]')) {
+      touchStartRef.current = null;
+      return;
+    }
     const touch = event.touches[0];
     if (touch) touchStartRef.current = { x: touch.clientX, y: touch.clientY };
   };
@@ -167,26 +244,32 @@ export default function App() {
   const activeChapter = CHAPTERS[currentSlide];
 
   return (
-    <div className="relative min-h-[100dvh] w-full bg-world-dream flex flex-col justify-between px-4 py-4 sm:px-6 sm:py-6 overflow-x-hidden" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
+    <div className="safe-app-shell relative min-h-[100dvh] w-full bg-world-dream flex flex-col justify-between overflow-x-clip" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
       <AmbientBackdrop scene={activeScene} />
-      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between gap-3 pb-2 sm:pb-3">
-        <span className="font-serif text-base sm:text-lg font-semibold text-[#4A3340] whitespace-nowrap">{APP_CONFIG.APP_TITLE}</span>
-        <span className="chapter-header-label"><span>{activeChapter.emoji}</span><span>{activeChapter.title}</span></span>
-        <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#7E6170] whitespace-nowrap"><span>For {APP_CONFIG.RECIPIENT_NAME}</span><HeartMotif className="w-3.5 h-3.5 text-[#BD7892]" /></span>
+      <header className="relative z-10 w-full max-w-5xl mx-auto flex items-center justify-between gap-2 sm:gap-3 pb-2 sm:pb-3">
+        <span className="font-serif text-[15px] sm:text-lg font-semibold text-[#4A3340] truncate">{APP_CONFIG.APP_TITLE}</span>
+        <span className="chapter-header-label hidden sm:inline-flex shrink-0"><span>{activeChapter.emoji}</span><span>{activeChapter.title}</span></span>
+        <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-[#7E6170] whitespace-nowrap shrink-0"><span>For {APP_CONFIG.RECIPIENT_NAME}</span><HeartMotif className="w-3.5 h-3.5 text-[#BD7892]" /></span>
       </header>
 
-      <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto flex flex-col items-center justify-center" aria-live="polite">
+      <p className="sr-only" role="status" aria-live="polite">
+        Chapter {currentSlide + 1} of {APP_CONFIG.TOTAL_SLIDES}: {activeChapter.title}
+      </p>
+
+      <main className="relative z-10 flex-1 w-full max-w-5xl mx-auto flex flex-col items-center justify-start lg:justify-center">
         <InteractiveStickerTray />
-        <section aria-label={`Chapter ${currentSlide + 1} of 4: ${activeChapter.title}`} className="relative w-full paper-card rounded-[2rem] px-5 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-9 min-h-[440px] sm:min-h-[500px] max-h-[min(72dvh,900px)] overflow-y-auto overflow-x-hidden" data-testid={`chapter-${currentSlide + 1}`}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={currentSlide} initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 15, x: slideDirection > 0 ? 18 : -18, scale: 0.985 }} animate={{ opacity: 1, y: 0, x: 0, scale: 1 }} exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -8, scale: 0.99, transition: { duration: MOTION_LANGUAGE.SLIDE_EXIT_DURATION, ease: MOTION_LANGUAGE.EASE_DREAMY } }} transition={{ duration: prefersReducedMotion ? 0.08 : MOTION_LANGUAGE.SLIDE_ENTER_DURATION, ease: MOTION_LANGUAGE.EASE_DREAMY }} className="w-full">
+        <section ref={chapterCardRef} aria-label={`Chapter ${currentSlide + 1} of 4: ${activeChapter.title}`} className="chapter-scroll-surface relative w-full paper-card rounded-[1.5rem] sm:rounded-[2rem] px-4 py-5 sm:px-8 sm:py-8 lg:px-10 lg:py-9 min-h-0 lg:min-h-[500px] lg:max-h-[min(72dvh,900px)] lg:overflow-y-auto overflow-x-clip" data-testid={`chapter-${currentSlide + 1}`}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={currentSlide} initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 12, x: slideDirection > 0 ? 14 : -14, scale: 0.99 }} animate={{ opacity: 1, y: 0, x: 0, scale: 1 }} exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: -6, scale: 0.99, transition: { duration: MOTION_LANGUAGE.SLIDE_EXIT_DURATION, ease: MOTION_LANGUAGE.EASE_DREAMY } }} transition={{ duration: prefersReducedMotion ? 0.08 : MOTION_LANGUAGE.SLIDE_ENTER_DURATION, ease: MOTION_LANGUAGE.EASE_DREAMY }} className="w-full">
               {renderActiveChapter()}
             </motion.div>
           </AnimatePresence>
         </section>
       </main>
 
-      <div className="relative z-10 w-full"><SlideNavigation currentSlide={currentSlide} totalSlides={APP_CONFIG.TOTAL_SLIDES} slideTitles={CHAPTERS.map((chapter) => `${chapter.emoji} ${chapter.short}`)} onPrev={handlePrev} onNext={handleNext} onSelectSlide={goToSlide} /></div>
+      <div className="mobile-nav-dock sticky bottom-0 z-30 mt-3 w-full max-w-5xl mx-auto rounded-t-2xl sm:rounded-none pt-2 px-2 bg-[#FFF9F2]/94 backdrop-blur-md border-t border-x border-[#BD7892]/18 shadow-[0_-10px_24px_-18px_rgba(101,75,88,0.28)] sm:static sm:mt-0 sm:pt-0 sm:px-0 sm:bg-transparent sm:backdrop-blur-none sm:border-0 sm:shadow-none">
+        <SlideNavigation currentSlide={currentSlide} totalSlides={APP_CONFIG.TOTAL_SLIDES} slideTitles={CHAPTERS.map((chapter) => `${chapter.emoji} ${chapter.short}`)} onPrev={handlePrev} onNext={handleNext} onSelectSlide={goToSlide} />
+      </div>
     </div>
   );
 }

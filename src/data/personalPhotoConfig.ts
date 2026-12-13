@@ -3,23 +3,14 @@ import type {
   PhotoFitMode,
   PhotoFocalPoint,
 } from '../components/ScrapbookPhoto/photoFrameUtils';
+import { BUNDLED_SITE_IMAGES } from './siteImages';
 
 export interface PersonalPhotoConfig {
   /**
    * SINGLE PERSONAL PHOTOGRAPH FOR SONAKSHI (Slide 8 only)
    *
-   * How to insert Sonakshi's real photograph later:
-   *   Option A (Public folder — easiest):
-   *     1. Place the single photograph at `public/photos/sonakshi.jpg` (or `.png` / `.webp`).
-   *     2. Change `src` below from `null` to `'/photos/sonakshi.jpg'`.
-   *
-   *   Option B (Static ES import):
-   *     1. Place the photograph at `src/assets/sonakshi.jpg`.
-   *     2. Add `import sonakshiPhoto from '../assets/sonakshi.jpg';` at the top of this file.
-   *     3. Set `src: sonakshiPhoto`.
-   *
-   * Leave `src: null` when no photograph has been uploaded yet to display
-   * the dedicated keepsake scrapbook placeholder.
+   * Automatically imports `src/assets/photos/finale.<ext>` when present in the codebase.
+   * Leave as `BUNDLED_SITE_IMAGES.finale` (or set a custom static import / path).
    */
   src: string | null;
 
@@ -56,7 +47,7 @@ export interface PersonalPhotoConfig {
 }
 
 export const PERSONAL_PHOTO_CONFIG: PersonalPhotoConfig = {
-  src: null,
+  src: BUNDLED_SITE_IMAGES.finale,
   alt: 'Personal birthday keepsake photograph of Sonakshi',
   caption: 'Sonakshi · Birthday Keepsake',
   objectFit: 'cover',

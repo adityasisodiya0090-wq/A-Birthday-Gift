@@ -170,7 +170,7 @@ export const FloatingHeart: React.FC<FloatingItemProps> = React.memo(
 export const FloatingSparkle: React.FC<FloatingItemProps> = React.memo(
   ({ size = 'md', delaySec = 0 }) => (
     <div
-      className="animate-twinkle text-[#C9859F]/70 drop-shadow-[0_0_6px_rgba(248,200,216,0.9)]"
+      className="animate-twinkle text-[#C9859F]/70 sm:drop-shadow-[0_0_6px_rgba(248,200,216,0.9)]"
       style={{ animationDelay: `${delaySec}s` }}
     >
       <SparkleStar className={SPARKLE_SIZES[size]} />
@@ -384,20 +384,20 @@ export const AmbientBackdrop: React.FC<AmbientBackdropProps> = React.memo(
       >
         {/* Layered diffused pastel glow orbs (smooth CSS radial gradients, no heavy blur filters) */}
         <div
-          className="absolute -top-24 -left-24 w-[420px] h-[420px] sm:w-[560px] sm:h-[560px] rounded-full animate-orb-breathe transition-all duration-700"
+          className="absolute -top-20 -left-20 w-[300px] h-[300px] sm:-top-24 sm:-left-24 sm:w-[560px] sm:h-[560px] rounded-full animate-orb-breathe transition-all duration-700"
           style={{
             background: `radial-gradient(circle, ${atmosphere.orbColors[0]} 0%, transparent 68%)`,
           }}
         />
         <div
-          className="absolute -top-16 -right-24 w-[380px] h-[380px] sm:w-[520px] sm:h-[520px] rounded-full animate-orb-breathe transition-all duration-700"
+          className="absolute -top-14 -right-20 w-[280px] h-[280px] sm:-top-16 sm:-right-24 sm:w-[520px] sm:h-[520px] rounded-full animate-orb-breathe transition-all duration-700"
           style={{
             background: `radial-gradient(circle, ${atmosphere.orbColors[1]} 0%, transparent 68%)`,
             animationDelay: '2.5s',
           }}
         />
         <div
-          className="absolute -bottom-28 left-1/2 -translate-x-1/2 w-[500px] h-[360px] sm:w-[760px] sm:h-[420px] rounded-full animate-orb-breathe transition-all duration-700"
+          className="absolute -bottom-24 left-1/2 -translate-x-1/2 w-[360px] h-[260px] sm:-bottom-28 sm:w-[760px] sm:h-[420px] rounded-full animate-orb-breathe transition-all duration-700"
           style={{
             background: `radial-gradient(circle, ${atmosphere.orbColors[2]} 0%, transparent 70%)`,
             animationDelay: '4.5s',

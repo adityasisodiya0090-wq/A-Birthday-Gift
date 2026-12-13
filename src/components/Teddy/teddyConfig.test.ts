@@ -4,7 +4,7 @@ import {
   TEDDY_PROFILES,
   resolveTeddyBehavior,
   type TeddyState,
-} from './teddyConfig';
+} from './teddyConfig.ts';
 
 const REQUIRED_STATES: TeddyState[] = [
   'idle',

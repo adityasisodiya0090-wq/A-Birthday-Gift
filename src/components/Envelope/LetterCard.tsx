@@ -33,7 +33,7 @@ export const LetterCard: React.FC<LetterCardProps> = React.memo(
 
     return (
       <motion.article
-        aria-label=""
+        aria-label="Personal birthday letter for Sonakshi"
         initial={
           prefersReducedMotion
             ? { opacity: 0 }
@@ -49,20 +49,20 @@ export const LetterCard: React.FC<LetterCardProps> = React.memo(
           duration: prefersReducedMotion ? 0.1 : 0.42,
           ease: MOTION_LANGUAGE.EASE_DREAMY,
         }}
-        className="letter-paper relative w-full rounded-[1.75rem] px-6 py-6 sm:px-9 sm:py-8 text-left"
+        className="letter-paper relative w-full rounded-[1.5rem] sm:rounded-[1.75rem] px-4 py-5 sm:px-9 sm:py-8 text-left"
       >
         {/* Subtle inner stationery frame border */}
         <div
-          className="pointer-events-none absolute inset-2.5 rounded-[1.25rem] border border-[#BD7892]/14"
+          className="pointer-events-none absolute inset-2 sm:inset-2.5 rounded-[1.15rem] sm:rounded-[1.25rem] border border-[#BD7892]/14"
           aria-hidden="true"
         />
 
         {/* Delicate decorative accents in paper corners */}
         <div
-          className="pointer-events-none absolute -top-3.5 -right-2.5 opacity-85"
+          className="pointer-events-none absolute -top-3 right-1 sm:-top-3.5 sm:-right-2.5 opacity-85"
           aria-hidden="true"
         >
-          <FlowerMotif className="w-8 h-8" />
+          <FlowerMotif className="w-7 h-7 sm:w-8 sm:h-8" />
         </div>
         <div
           className="pointer-events-none absolute top-5 right-7 text-[#D99BB3]/70 animate-twinkle"
@@ -82,7 +82,7 @@ export const LetterCard: React.FC<LetterCardProps> = React.memo(
           }}
           className="relative flex items-center justify-between gap-4 pb-3 mb-4 border-b border-[#BD7892]/20"
         >
-          <p className="font-hand text-3xl sm:text-[2.1rem] text-[#96506C] leading-none">
+          <p className="font-hand text-[1.75rem] sm:text-[2.1rem] text-[#96506C] leading-none">
             {letter.salutation}
           </p>
           <HeartMotif className="w-4 h-4 text-[#BD7892]/75 shrink-0 mr-4" />
@@ -133,10 +133,10 @@ export const LetterCard: React.FC<LetterCardProps> = React.memo(
               type="button"
               onClick={onReplay}
               aria-expanded="true"
-              className="group btn-dreamy-soft self-start sm:self-end inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-2xl border border-[#BD7892]/35 bg-[#FFF9F2] hover:bg-[#FFE5EC] text-sm font-semibold text-[#654B58] whitespace-nowrap shrink-0"
+              className="group btn-dreamy-soft self-stretch sm:self-end inline-flex items-center justify-center gap-2 min-h-[48px] w-full sm:w-auto px-4 py-2.5 rounded-2xl border border-[#BD7892]/35 bg-[#FFF9F2] text-sm font-semibold text-[#654B58] whitespace-nowrap shrink-0"
             >
               <RotateCcw
-                className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-hover:-rotate-45"
+                className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 sm:group-hover:-rotate-45"
                 aria-hidden="true"
               />
               <span>{replayLabel}</span>

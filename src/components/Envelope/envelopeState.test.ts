@@ -7,7 +7,7 @@ import {
   isEnvelopeFlapOpen,
   isLetterEmerging,
   type EnvelopeStage,
-} from './envelopeState';
+} from './envelopeState.ts';
 
 test('envelope open guard only allows starting from closed stage', () => {
   assert.equal(canStartEnvelopeOpen('closed'), true);

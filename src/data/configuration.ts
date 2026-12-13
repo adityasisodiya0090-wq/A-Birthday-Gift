@@ -1,7 +1,7 @@
 /**
  * Central application configuration for "A Little Birthday World".
  *
- * Update `BIRTHDAY_PIN` here to change the six-digit entry code across the app.
+ * Update `BIRTHDAY_PIN` here to change the four-digit entry code across the app.
  * Note: This PIN is a playful client-side birthday gate, not a security mechanism.
  */
 export const APP_CONFIG = {
@@ -9,11 +9,11 @@ export const APP_CONFIG = {
   RECIPIENT_NAME: 'Sonakshi',
 
   /**
-   * TEMPORARY DEVELOPMENT PIN — change this single constant whenever you want
-   * to customize the 6-digit code (e.g., Sonakshi's birthday in DDMMYY format).
+   * 4-digit birthday PIN (DDMM format, preserving the original '1312' prefix from '131210').
+   * Change this single constant whenever you want to customize the 4-digit code.
    */
-  BIRTHDAY_PIN: '131210',
-  PIN_LENGTH: 6,
+  BIRTHDAY_PIN: '1312',
+  PIN_LENGTH: 4,
 
   /** Four navigable chapters after the PIN lock screen (five total experiences) */
   TOTAL_SLIDES: 4,
@@ -29,6 +29,6 @@ export const APP_CONFIG = {
     REDUCED_MOTION_TRANSITION_MS: 650,
   },
 
-  /** Error shake duration before clearing an incorrect 6-digit PIN attempt */
+  /** Error shake duration before clearing an incorrect 4-digit PIN attempt */
   PIN_ERROR_RESET_MS: 750,
 } as const;

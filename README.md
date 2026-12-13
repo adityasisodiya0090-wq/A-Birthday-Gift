@@ -4,7 +4,7 @@ A pastel, interactive birthday experience for Sonakshi, built with React, TypeSc
 
 ## Experience structure
 
-The experience has five main parts: the six-digit PIN lock screen, followed by four navigable birthday chapters:
+The experience has five main parts: the four-digit PIN lock screen, followed by four navigable birthday chapters:
 
 1. **Lock Screen** — the existing PIN entrance and unlock animation.
 2. **Birthday Celebration** — birthday greeting, illustrated cake and an interactive candle wish.

@@ -38,9 +38,9 @@ export const LetterSlide: React.FC<LetterSlideProps> = ({
           <MiniEnvelopeMotif className="w-5 h-3.5" />
           <span>{content.kicker}</span>
         </div>
-        <h1 className="mt-2.5 text-3xl sm:text-5xl font-semibold text-[#4A3340] leading-[1.15]">
+        <h2 className="mt-2.5 text-3xl sm:text-5xl font-semibold text-[#4A3340] leading-[1.15]">
           {content.heading}
-        </h1>
+        </h2>
       </div>
 
       {/* Main interactive stage */}
