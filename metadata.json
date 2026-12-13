@@ -1,0 +1,6 @@
+{
+  "name": "A Little Birthday World",
+  "description": "A dreamy, playful, interactive birthday world crafted for Sonakshi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

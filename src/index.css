@@ -1,0 +1,667 @@
+@import "tailwindcss";
+
+@theme {
+  --color-blush: #F8C8D8;
+  --color-soft-pink: #FFE5EC;
+  --color-cream: #FFF9F2;
+  --color-peach: #FFDCCB;
+  --color-lavender: #EAE2FF;
+  --color-dusty-rose: #BD7892;
+  --color-rose-deep: #96506C;
+  --color-ink: #654B58;
+  --color-ink-deep: #4A3340;
+  --color-ink-muted: #846876;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Nunito", ui-rounded, "Hiragino Maru Gothic ProN", Quicksand, Comfortaa, Manjari, sans-serif;
+  --font-hand: "Caveat", cursive;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background-color: #FFF9F2;
+    color: #654B58;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  #root {
+    min-height: 100dvh;
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    color: #4A3340;
+    text-wrap: balance;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 3px solid #96506C;
+    outline-offset: 3px;
+    border-radius: 0.5rem;
+  }
+}
+
+/* Dreamy storybook surface gradients & tactile paper feel */
+.bg-pin-dream {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(255, 220, 203, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 86% 14%, rgba(234, 226, 255, 0.58) 0%, transparent 42%),
+    radial-gradient(circle at 82% 84%, rgba(255, 249, 242, 0.72) 0%, transparent 48%),
+    linear-gradient(155deg, #F8C8D8 0%, #FFE5EC 52%, #FFF5EE 100%);
+}
+
+.bg-world-dream {
+  background:
+    radial-gradient(circle at 10% 15%, rgba(248, 200, 216, 0.36) 0%, transparent 44%),
+    radial-gradient(circle at 90% 18%, rgba(234, 226, 255, 0.44) 0%, transparent 44%),
+    radial-gradient(circle at 84% 88%, rgba(255, 220, 203, 0.42) 0%, transparent 46%),
+    radial-gradient(circle at 16% 85%, rgba(255, 229, 236, 0.45) 0%, transparent 42%),
+    linear-gradient(180deg, #FFF9F2 0%, #FFF4F7 100%);
+}
+
+.paper-card {
+  background: linear-gradient(165deg, rgba(255, 253, 250, 0.94) 0%, rgba(255, 248, 244, 0.9) 100%);
+  border: 1px solid rgba(189, 120, 146, 0.22);
+  box-shadow:
+    0 20px 50px -24px rgba(101, 75, 88, 0.2),
+    0 4px 16px -4px rgba(189, 120, 146, 0.12);
+}
+
+.letter-paper {
+  background-color: #FFFDF8;
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(189, 120, 146, 0.13) 31px,
+    rgba(189, 120, 146, 0.13) 32px
+  );
+  border: 1px solid rgba(189, 120, 146, 0.26);
+  box-shadow: 0 18px 40px -18px rgba(101, 75, 88, 0.22);
+}
+
+.scrapbook-polaroid {
+  background: linear-gradient(170deg, #FFFDFB 0%, #FFF9F3 62%, #FFF3F6 100%);
+  border: 1px solid rgba(189, 120, 146, 0.28);
+  box-shadow:
+    0 26px 52px -22px rgba(101, 75, 88, 0.28),
+    0 8px 20px -8px rgba(189, 120, 146, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.scrapbook-tape {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(255, 255, 255, 0.24) 0px,
+      rgba(255, 255, 255, 0.24) 5px,
+      transparent 5px,
+      transparent 10px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 220, 203, 0.86) 0%,
+      rgba(248, 200, 216, 0.78) 55%,
+      rgba(234, 226, 255, 0.72) 100%
+    );
+  border: 1px solid rgba(189, 120, 146, 0.22);
+  box-shadow: 0 4px 10px -4px rgba(101, 75, 88, 0.18);
+  backdrop-filter: blur(2px);
+}
+
+/* Gentle ambient animations (compositor-only transform & opacity) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotate(2deg);
+  }
+}
+
+@keyframes floatAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -13px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes twinkleSoft {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes pinShake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  18% {
+    transform: translate3d(-8px, 0, 0);
+  }
+  36% {
+    transform: translate3d(8px, 0, 0);
+  }
+  54% {
+    transform: translate3d(-6px, 0, 0);
+  }
+  72% {
+    transform: translate3d(5px, 0, 0);
+  }
+  88% {
+    transform: translate3d(-2px, 0, 0);
+  }
+}
+
+@keyframes confettiDrift {
+  0% {
+    transform: translate3d(0, -16px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(18px, 110px, 0) rotate(210deg);
+    opacity: 0;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5.5s ease-in-out infinite;
+}
+
+.animate-float-alt {
+  animation: floatAlt 6.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleSoft 3.4s ease-in-out infinite;
+}
+
+.animate-flame {
+  animation: flameFlicker 1.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-pin-shake {
+  animation: pinShake 0.44s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-confetti {
+  animation: confettiDrift 4.4s ease-in-out infinite;
+}
+
+/* Teddy Bear plush character animations (compositor-only transform & opacity) */
+@keyframes teddyBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  50% {
+    transform: translate3d(0, -1.8px, 0) scale(1.012, 0.992);
+  }
+}
+
+@keyframes teddyHeadTilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-1.8deg);
+  }
+  70% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes teddyBlink {
+  0%, 44%, 48%, 92%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  46%, 94% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes teddyWaveArm {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(13deg);
+  }
+  40% {
+    transform: rotate(-4deg);
+  }
+  60% {
+    transform: rotate(11deg);
+  }
+  80% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes teddyBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  35% {
+    transform: translate3d(0, -8px, 0) scale(0.99, 1.02);
+  }
+  65% {
+    transform: translate3d(0, 0, 0) scale(1.02, 0.98);
+  }
+}
+
+@keyframes teddyBalloonDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(1.8deg);
+  }
+}
+
+.animate-teddy-breathe {
+  animation: teddyBreathe 4.2s ease-in-out infinite;
+  transform-origin: 110px 175px;
+}
+
+.animate-teddy-head {
+  animation: teddyHeadTilt 6.4s ease-in-out infinite;
+  transform-origin: 110px 115px;
+}
+
+.animate-teddy-blink {
+  animation: teddyBlink 5.4s ease-in-out infinite;
+  transform-origin: center 75px;
+}
+
+.animate-teddy-wave {
+  animation: teddyWaveArm 2.8s ease-in-out infinite;
+  transform-origin: 146px 132px;
+}
+
+.animate-teddy-bounce {
+  animation: teddyBounce 1.9s ease-in-out infinite;
+  transform-origin: 110px 190px;
+}
+
+.animate-teddy-balloons {
+  animation: teddyBalloonDrift 4.6s ease-in-out infinite;
+  transform-origin: 162px 115px;
+}
+
+/* Magical atmosphere decorative animations (GPU compositor-only) */
+@keyframes heartDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(4px, -12px, 0) scale(1.06);
+    opacity: 0.96;
+  }
+}
+
+@keyframes flowerSway {
+  0%, 100% {
+    transform: rotate(-4deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: rotate(4deg) translate3d(2px, -4px, 0);
+  }
+}
+
+@keyframes cloudGlide {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(14px, -4px, 0);
+  }
+}
+
+@keyframes balloonBob {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-2deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.05);
+  }
+}
+
+.animate-heart-drift {
+  animation: heartDrift 6.2s ease-in-out infinite;
+}
+
+.animate-flower-sway {
+  animation: flowerSway 5.8s ease-in-out infinite;
+  transform-origin: center 75%;
+}
+
+.animate-cloud-glide {
+  animation: cloudGlide 11s ease-in-out infinite;
+}
+
+.animate-balloon-bob {
+  animation: balloonBob 6.6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.animate-orb-breathe {
+  animation: orbBreathe 9s ease-in-out infinite;
+}
+
+/* Subtle parallax depth layers updated via CSS variables without React re-renders */
+.parallax-layer-1 {
+  transform: translate3d(var(--parallax-x-1, 0px), var(--parallax-y-1, 0px), 0);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.parallax-layer-2 {
+  transform: translate3d(var(--parallax-x-2, 0px), var(--parallax-y-2, 0px), 0);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+/* Cohesive tactile micro-interactions (<= 200ms settling) */
+.btn-dreamy-primary {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 200ms ease;
+}
+
+.btn-dreamy-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 14px 28px -10px rgba(150, 80, 108, 0.52),
+    0 0 0 4px rgba(248, 200, 216, 0.38);
+}
+
+.btn-dreamy-primary:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.btn-dreamy-soft {
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.btn-dreamy-soft:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -12px rgba(101, 75, 88, 0.24);
+}
+
+.btn-dreamy-soft:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+.card-dreamy-hover {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+
+.card-dreamy-hover:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px -18px rgba(101, 75, 88, 0.22);
+  border-color: rgba(189, 120, 146, 0.36);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-alt,
+  .animate-twinkle,
+  .animate-flame,
+  .animate-pin-shake,
+  .animate-confetti,
+  .animate-teddy-breathe,
+  .animate-teddy-head,
+  .animate-teddy-blink,
+  .animate-teddy-wave,
+  .animate-teddy-bounce,
+  .animate-teddy-balloons,
+  .animate-heart-drift,
+  .animate-flower-sway,
+  .animate-cloud-glide,
+  .animate-balloon-bob,
+  .animate-orb-breathe {
+    animation: none !important;
+  }
+
+  .parallax-layer-1,
+  .parallax-layer-2 {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn-dreamy-primary:hover:not(:disabled),
+  .btn-dreamy-soft:hover:not(:disabled),
+  .card-dreamy-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Five-chapter playful birthday world */
+.chapter-header-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-width: 0;
+  color: #96506C;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  text-align: center;
+}
+
+.sticker-playground {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  min-height: 72px;
+  margin: 0 auto 0.6rem;
+}
+
+.sticker-hint {
+  color: #9B6A7E;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.sticker-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 2.5vw, 1.1rem);
+}
+
+.sticker-button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(189, 120, 146, 0.24);
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,229,236,.88));
+  box-shadow: 0 6px 15px -9px rgba(101,75,88,.38), inset 0 1px 0 rgba(255,255,255,.95);
+  font-size: 1.3rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.sticker-button-active {
+  border-color: rgba(150,80,108,.55);
+  box-shadow: 0 0 0 4px rgba(248,200,216,.32), 0 8px 18px -9px rgba(101,75,88,.35);
+}
+
+.sticker-message {
+  position: absolute;
+  top: calc(100% - 1px);
+  z-index: 20;
+  max-width: min(92vw, 390px);
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(189,120,146,.28);
+  border-radius: 999px;
+  background: rgba(255,253,249,.97);
+  box-shadow: 0 8px 20px -12px rgba(101,75,88,.35);
+  color: #7A3F57;
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-align: center;
+}
+
+.chapter-content { width: 100%; }
+
+.chapter-intro {
+  margin: 0 auto 1rem;
+  text-align: center;
+}
+
+.chapter-intro > span {
+  display: inline-block;
+  color: #96506C;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.chapter-intro h1 {
+  margin-top: 0.35rem;
+  font-size: clamp(1.7rem, 4vw, 2.55rem);
+  line-height: 1.12;
+}
+
+.chapter-intro p {
+  margin-top: 0.45rem;
+  color: #846876;
+  font-size: 0.9rem;
+}
+
+.chapter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0 auto 1.2rem;
+}
+
+.chapter-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  min-height: 40px;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(189,120,146,.25);
+  border-radius: 999px;
+  background: rgba(255,255,255,.72);
+  color: #765766;
+  font-size: 0.78rem;
+  font-weight: 800;
+  transition: transform 180ms ease, background 180ms ease, box-shadow 180ms ease;
+}
+
+.chapter-tab:hover { transform: translateY(-2px); background: #FFE5EC; }
+.chapter-tab-active {
+  border-color: rgba(150,80,108,.45);
+  background: linear-gradient(135deg, #F8C8D8, #FFE5EC);
+  color: #713C54;
+  box-shadow: 0 5px 14px -10px rgba(101,75,88,.5);
+}
+
+@media (max-width: 520px) {
+  .chapter-header-label { font-size: 0.68rem; }
+  .sticker-playground { min-height: 68px; }
+  .sticker-button { width: 38px; height: 38px; border-radius: 13px; font-size: 1.18rem; }
+  .chapter-tab { padding-inline: 0.72rem; font-size: 0.73rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chapter-tab, .sticker-button { transition: none !important; }
+  .chapter-tab:hover { transform: none; }
+}
+
+.chapter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 2rem auto 1.2rem;
+  color: #96506C;
+  font-family: var(--font-hand);
+  font-size: 1.55rem;
+  text-align: center;
+}
+.chapter-divider::before, .chapter-divider::after {
+  content: '';
+  width: min(12vw, 74px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(189,120,146,.5));
+}
+.chapter-divider::after { transform: rotate(180deg); }
